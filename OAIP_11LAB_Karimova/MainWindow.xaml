@@ -1,0 +1,58 @@
+﻿<Window x:Class="OAIP_11LAB_Karimova.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система управления продажами" Height="500" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="MainTabControl">
+            <TabItem Header="Клиенты">
+                <StackPanel>
+                    <DataGrid x:Name="ClientsGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,5" SelectionMode="Single"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <Button Content="Добавить" Width="80" Margin="5" Click="AddClient_Click"/>
+                        <Button Content="Редактировать" Width="80" Margin="5" Click="EditClient_Click"/>
+                        <Button Content="Удалить" Width="80" Margin="5" Click="DeleteClient_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Сделки">
+                <StackPanel>
+                    <DataGrid x:Name="DealsGrid" AutoGenerateColumns="False" Margin="0,5" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=yyyy-MM-dd HH:mm}"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding Amount}"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}"/>
+                            <DataGridTextColumn Header="Менеджер" Binding="{Binding Manager.FirstName}"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FullName}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <Button Content="Добавить" Width="80" Margin="5" Click="AddDeal_Click"/>
+                        <Button Content="Редактировать" Width="80" Margin="5" Click="EditDeal_Click"/>
+                        <Button Content="Удалить" Width="80" Margin="5" Click="DeleteDeal_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem x:Name="ManagersTab" Header="Менеджеры" Visibility="Collapsed">
+                <StackPanel>
+                    <DataGrid x:Name="ManagersGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="0,5" SelectionMode="Single"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <Button Content="Добавить" Width="80" Margin="5" Click="AddManager_Click"/>
+                        <Button Content="Редактировать" Width="80" Margin="5" Click="EditManager_Click"/>
+                        <Button Content="Удалить" Width="80" Margin="5" Click="DeleteManager_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Обновить список" Width="100" Margin="5" Click="Refresh_Click"/>
+            <Button Content="Сменить пользователя" Width="120" Margin="5" Click="SwitchUser_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
